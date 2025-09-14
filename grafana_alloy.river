@@ -1,0 +1,20 @@
+local.username = "2677173"
+local.password = "glc_eyJvIjoiMTUzNDY3NyIsIm4iOiJzdGFjay0xMzc2NDY5LWhtLXJlYWQtYW5pbWVfcmVjb21tZW5kZXIiLCJrIjoiU0dEMXQwWHo1UjgxcjY4ajk2TFprTTZyIiwibSI6eyJyIjoicHJvZC1hcC1zb3V0aC0xIn19"
+
+prometheus.remote_write "grafanacloud" {
+  endpoint {
+    url = "https://prometheus-prod-43-prod-ap-south-1.grafana.net/api/prom"
+    basic_auth {
+      username = local.username
+      password = local.password
+    }
+  }
+}
+
+prometheus.scrape "anime_recommender" {
+  targets = [
+    {__address__ = "host.docker.internal:8000"},
+  ]
+  metrics_path = "/metrics"
+  forward_to = [prometheus.remote_write.grafanacloud.receiver]
+}

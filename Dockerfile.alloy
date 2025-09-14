@@ -1,0 +1,11 @@
+# Dockerfile.alloy
+FROM grafana/alloy:latest
+
+# Install curl
+RUN apt-get update && apt-get install -y curl
+
+# Copy config
+COPY grafana-alloy.river /etc/alloy/config.river
+
+# Run Alloy
+CMD ["alloy", "run", "/etc/alloy/config.river"]
