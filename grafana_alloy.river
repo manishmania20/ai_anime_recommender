@@ -1,5 +1,5 @@
-local.username = "2677173"
-local.password = "glc_eyJvIjoiMTUzNDY3NyIsIm4iOiJzdGFjay0xMzc2NDY5LWhtLXJlYWQtYW5pbWVfcmVjb21tZW5kZXIiLCJrIjoiU0dEMXQwWHo1UjgxcjY4ajk2TFprTTZyIiwibSI6eyJyIjoicHJvZC1hcC1zb3V0aC0xIn19"
+local.username = env("PROM_USER")
+local.password = env("PROM_PASS")
 
 prometheus.remote_write "grafanacloud" {
   endpoint {
